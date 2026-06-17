@@ -24,6 +24,6 @@ public interface IBiciRepository extends JpaRepository<Bici, Integer> {
     @Query(name="bici.getByMarcaLikeA")
     List<Bici> getByMarcaLikeA();
 
-    
+    //prova git
     Optional<Bici> findByVeicolo(Veicoli v);
 }
