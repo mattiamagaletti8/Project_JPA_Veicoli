@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.betacom.jpa.models.Auto;
+import com.betacom.jpa.models.Veicoli;
 
 public interface IAutoRepository extends JpaRepository<Auto, Integer>{
 	
@@ -34,6 +35,6 @@ public interface IAutoRepository extends JpaRepository<Auto, Integer>{
 	    Boolean existsByTarga(String targa);
 	    Optional<Auto> findByTarga(String targa);
 
-		
+	    Optional<Auto> findByVeicolo(Veicoli v);
 
 }

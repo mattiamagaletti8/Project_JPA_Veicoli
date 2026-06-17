@@ -26,29 +26,7 @@ public class VeicoliController {
 
     private final IVeicoliServices veicoliS;
 
-    @PostMapping("create")
-    public ResponseEntity<ResponseDTO> create(@RequestBody(required = true) VeicoliReq req) throws Exception {
-        veicoliS.create(req);
-        return ResponseEntity.ok(ResponseDTO.builder()
-                .msg("created...")
-                .build());
-    }
-
-    @PutMapping("update")
-    public ResponseEntity<ResponseDTO> update(@RequestBody(required = true) VeicoliReq req) throws Exception {
-        veicoliS.update(req);
-        return ResponseEntity.ok(ResponseDTO.builder()
-                .msg("updated...")
-                .build());
-    }
-
-    @DeleteMapping("delete/{id}")
-    public ResponseEntity<ResponseDTO> delete(@PathVariable(required = true) Integer id) throws Exception {
-        veicoliS.delete(id);
-        return ResponseEntity.ok(ResponseDTO.builder()
-                .msg("deleted...")
-                .build());
-    }
+  
 
     @GetMapping("getById")
     public ResponseEntity<Object> getById(@RequestParam(required = true) Integer id) throws Exception {

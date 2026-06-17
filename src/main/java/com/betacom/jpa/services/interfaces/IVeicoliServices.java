@@ -7,11 +7,7 @@ import com.betacom.jpa.dto.output.VeicoliDTO;
 
 
 public interface IVeicoliServices {
-	 void create(VeicoliReq req) throws Exception;
-
-	    void update(VeicoliReq req) throws Exception;
-
-	    void delete(Integer id) throws Exception;
+	 
 
 	    List<VeicoliDTO> list() throws Exception;
 

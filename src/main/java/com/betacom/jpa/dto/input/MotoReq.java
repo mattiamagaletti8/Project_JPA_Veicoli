@@ -16,6 +16,7 @@ public class MotoReq {
     @NotNull(groups = ValidationGroups.Update.class, message = "moto.no.id")
     private Integer idMoto;
 
+    // Campi specifici Moto
     @NotNull(groups = ValidationGroups.Create.class, message = "moto.no.targa")
     @NotBlank(groups = ValidationGroups.Create.class, message = "moto.no.targa")
     @Pattern(
@@ -29,8 +30,25 @@ public class MotoReq {
     @Min(value = 1, groups = {ValidationGroups.Create.class, ValidationGroups.Update.class}, message = "moto.cilindrata.invalid")
     private Integer cilindrata;
 
+    // Campi comuni Veicoli
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.modello")
+    @NotBlank(groups = ValidationGroups.Create.class, message = "veicolo.no.modello")
+    private String modello;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.marca")
+    @NotBlank(groups = ValidationGroups.Create.class, message = "veicolo.no.marca")
+    private String marca;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.annoProduzione")
+    @Min(value = 1886, groups = ValidationGroups.Create.class, message = "veicolo.anno.invalid")
+    private Integer annoProduzione;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.colore")
+    private Integer idColore;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.categoria")
+    private Integer idCategoria;
+
     @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.alimentazione")
     private Integer tipoAlimentazioneId;
-
-    private VeicoliReq veicolo;
 }

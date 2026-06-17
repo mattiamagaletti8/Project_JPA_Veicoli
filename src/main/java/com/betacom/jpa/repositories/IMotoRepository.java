@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.betacom.jpa.models.Moto;
+import com.betacom.jpa.models.Veicoli;
 
 public interface IMotoRepository extends JpaRepository<Moto, Integer>{
 	 @Query(name="moto.selectByFilter")
@@ -21,11 +22,13 @@ public interface IMotoRepository extends JpaRepository<Moto, Integer>{
 	    );
 
 	    @Query(name="moto.getByTarga")
-	    boolean getByTarga(
+	    Optional getByTarga(
 	            @Param("targa") String targa
 	    );
 
 	    @Query(name="moto.getByTargaLikeA")
 	    List<Moto> getByTargaLikeA();
+	    
+	    Optional<Moto> findByVeicolo(Veicoli v);
 
 }

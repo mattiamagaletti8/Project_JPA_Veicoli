@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.betacom.jpa.dto.input.BiciReq;
-import com.betacom.jpa.dto.input.VeicoliReq;
 import com.betacom.jpa.dto.output.BiciDTO;
 import com.betacom.jpa.mapping.BiciMap;
 import com.betacom.jpa.models.Bici;
@@ -18,6 +17,7 @@ import com.betacom.jpa.models.Veicoli;
 import com.betacom.jpa.repositories.IBiciRepository;
 import com.betacom.jpa.repositories.ICategoriaRepository;
 import com.betacom.jpa.repositories.IColoreRepository;
+import com.betacom.jpa.repositories.IVeicoliRepository;
 import com.betacom.jpa.services.interfaces.IBiciServices;
 
 import exceptions.AcademyException;
@@ -30,6 +30,7 @@ import lombok.extern.slf4j.Slf4j;
 public class BiciImpl implements IBiciServices {
 
     private final IBiciRepository repB;
+    private final IVeicoliRepository repV;
     private final IColoreRepository repCol;
     private final ICategoriaRepository repCat;
 
@@ -38,16 +39,12 @@ public class BiciImpl implements IBiciServices {
     public void create(BiciReq req) throws Exception {
         log.debug("create bici {}", req);
 
-        VeicoliReq vReq = req.getVeicolo();
-        if (vReq == null)
-            throw new AcademyException("veicolo.no.dati");
-
-        if (vReq.getAnnoProduzione() > LocalDate.now().getYear())
+        if (req.getAnnoProduzione() > LocalDate.now().getYear())
             throw new AcademyException("veicolo.anno.futuro");
 
-        Colore colore = repCol.findById(vReq.getIdColore())
+        Colore colore = repCol.findById(req.getIdColore())
                 .orElseThrow(() -> new AcademyException("colore.ntfnd"));
-        Categoria categoria = repCat.findById(vReq.getIdCategoria())
+        Categoria categoria = repCat.findById(req.getIdCategoria())
                 .orElseThrow(() -> new AcademyException("categoria.ntfnd"));
 
         if (req.getNumeroMarce() < 1 || req.getNumeroMarce() > 33)
@@ -56,9 +53,9 @@ public class BiciImpl implements IBiciServices {
         Veicoli v = new Veicoli();
         v.setTipoVeicolo("BICI");
         v.setNumeroRuote(2);
-        v.setModello(vReq.getModello());
-        v.setMarca(vReq.getMarca());
-        v.setAnnoProduzione(vReq.getAnnoProduzione());
+        v.setModello(req.getModello());
+        v.setMarca(req.getMarca());
+        v.setAnnoProduzione(req.getAnnoProduzione());
         v.setColore(colore);
         v.setCategoria(categoria);
         v.setTipoAlimentazione(null);
@@ -70,6 +67,7 @@ public class BiciImpl implements IBiciServices {
         b.setPieghevole(req.getPieghevole());
         b.setVeicolo(v);
 
+        repV.save(v);
         repB.save(b);
     }
 
@@ -91,30 +89,27 @@ public class BiciImpl implements IBiciServices {
             b.setNumeroMarce(req.getNumeroMarce());
         }
 
-        if (req.getVeicolo() != null) {
-            VeicoliReq vReq = req.getVeicolo();
-            Veicoli v = b.getVeicolo();
+        Veicoli v = b.getVeicolo();
 
-            Optional.ofNullable(vReq.getModello()).ifPresent(v::setModello);
-            Optional.ofNullable(vReq.getMarca()).ifPresent(v::setMarca);
+        Optional.ofNullable(req.getModello()).ifPresent(v::setModello);
+        Optional.ofNullable(req.getMarca()).ifPresent(v::setMarca);
 
-            if (vReq.getAnnoProduzione() != null) {
-                if (vReq.getAnnoProduzione() > LocalDate.now().getYear())
-                    throw new AcademyException("veicolo.anno.futuro");
-                v.setAnnoProduzione(vReq.getAnnoProduzione());
-            }
+        if (req.getAnnoProduzione() != null) {
+            if (req.getAnnoProduzione() > LocalDate.now().getYear())
+                throw new AcademyException("veicolo.anno.futuro");
+            v.setAnnoProduzione(req.getAnnoProduzione());
+        }
 
-            if (vReq.getIdColore() != null) {
-                Colore colore = repCol.findById(vReq.getIdColore())
-                        .orElseThrow(() -> new AcademyException("colore.ntfnd"));
-                v.setColore(colore);
-            }
+        if (req.getIdColore() != null) {
+            Colore colore = repCol.findById(req.getIdColore())
+                    .orElseThrow(() -> new AcademyException("colore.ntfnd"));
+            v.setColore(colore);
+        }
 
-            if (vReq.getIdCategoria() != null) {
-                Categoria categoria = repCat.findById(vReq.getIdCategoria())
-                        .orElseThrow(() -> new AcademyException("categoria.ntfnd"));
-                v.setCategoria(categoria);
-            }
+        if (req.getIdCategoria() != null) {
+            Categoria categoria = repCat.findById(req.getIdCategoria())
+                    .orElseThrow(() -> new AcademyException("categoria.ntfnd"));
+            v.setCategoria(categoria);
         }
     }
 
@@ -122,9 +117,13 @@ public class BiciImpl implements IBiciServices {
     @Override
     public void delete(Integer id) throws Exception {
         log.debug("delete bici {}", id);
+
         Bici b = repB.findById(id)
                 .orElseThrow(() -> new AcademyException("bici.ntfnd"));
+
+        Veicoli v = b.getVeicolo();
         repB.delete(b);
+        repV.delete(v);
     }
 
     @Override

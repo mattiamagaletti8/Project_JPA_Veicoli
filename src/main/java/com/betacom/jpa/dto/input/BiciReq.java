@@ -15,6 +15,7 @@ public class BiciReq {
     @NotNull(groups = ValidationGroups.Update.class, message = "bici.no.id")
     private Integer idBici;
 
+    // Campi specifici Bici
     @NotNull(groups = ValidationGroups.Create.class, message = "bici.no.tipoFreno")
     @NotBlank(groups = ValidationGroups.Create.class, message = "bici.no.tipoFreno")
     private String tipoFreno;
@@ -30,5 +31,22 @@ public class BiciReq {
     @NotNull(groups = ValidationGroups.Create.class, message = "bici.no.pieghevole")
     private Boolean pieghevole;
 
-    private VeicoliReq veicolo;
+    // Campi comuni Veicoli
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.modello")
+    @NotBlank(groups = ValidationGroups.Create.class, message = "veicolo.no.modello")
+    private String modello;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.marca")
+    @NotBlank(groups = ValidationGroups.Create.class, message = "veicolo.no.marca")
+    private String marca;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.annoProduzione")
+    @Min(value = 1886, groups = ValidationGroups.Create.class, message = "veicolo.anno.invalid")
+    private Integer annoProduzione;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.colore")
+    private Integer idColore;
+
+    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.categoria")
+    private Integer idCategoria;
 }

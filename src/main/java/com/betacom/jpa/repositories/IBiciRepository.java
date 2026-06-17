@@ -1,12 +1,14 @@
 package com.betacom.jpa.repositories;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.betacom.jpa.models.Bici;
+import com.betacom.jpa.models.Veicoli;
 
 public interface IBiciRepository extends JpaRepository<Bici, Integer> {
 	@Query(name="bici.selectByFilter")
@@ -22,4 +24,6 @@ public interface IBiciRepository extends JpaRepository<Bici, Integer> {
     @Query(name="bici.getByMarcaLikeA")
     List<Bici> getByMarcaLikeA();
 
+    
+    Optional<Bici> findByVeicolo(Veicoli v);
 }

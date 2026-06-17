@@ -28,12 +28,11 @@ public class VeicoliReq {
     private Integer annoProduzione;
 
     @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.colore")
-    private Integer IdColore;
+    private Integer idColore;
 
     @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.categoria")
     private Integer idCategoria;
 
-    @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.tipoAlimentazione")
     private Integer idTipoAlimentazione;
 
     @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.tipoVeicolo")
