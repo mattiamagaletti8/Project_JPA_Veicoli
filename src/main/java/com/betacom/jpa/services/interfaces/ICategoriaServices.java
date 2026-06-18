@@ -7,6 +7,6 @@ import com.betacom.jpa.dto.output.CategoriaDTO;
 public interface ICategoriaServices {
 	 List<CategoriaDTO> list() throws Exception;
 
-	    CategoriaDTO getById(Integer id) throws Exception;
+	    
 
 }

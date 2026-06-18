@@ -24,9 +24,6 @@ public class CategoriaController {
         return ResponseEntity.ok(categoriaS.list());
     }
 
-    @GetMapping("getById")
-    public ResponseEntity<Object> getById(@RequestParam(required = true) Integer id) throws Exception {
-        return ResponseEntity.ok(categoriaS.getById(id));
-    }
+    
 
 }

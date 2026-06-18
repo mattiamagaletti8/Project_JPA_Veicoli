@@ -31,9 +31,9 @@
     );
 
     create table messaggi_sistema (
-        lang varchar(4) not null,
-        code varchar(20) not null,
-        messagio varchar(255),
+        lang varchar(100) not null,
+        code varchar(200) not null,
+        messaggio varchar(255),
         primary key (lang, code)
     );
 

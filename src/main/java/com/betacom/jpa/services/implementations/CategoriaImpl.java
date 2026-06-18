@@ -30,12 +30,6 @@ public class CategoriaImpl implements ICategoriaServices {
                 .toList();
     }
 
-    @Override
-    public CategoriaDTO getById(Integer id) throws Exception {
-        log.debug("getById categoria {}", id);
-        Categoria c = rep.findById(id)
-                .orElseThrow(() -> new AcademyException("categoria.ntfnd"));
-        return CategoriaMap.buildCategoriaDTO(c);
-    }
+   
 
 }

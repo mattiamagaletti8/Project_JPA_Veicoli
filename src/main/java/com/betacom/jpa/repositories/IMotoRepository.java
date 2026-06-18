@@ -13,7 +13,7 @@ import com.betacom.jpa.models.Veicoli;
 public interface IMotoRepository extends JpaRepository<Moto, Integer>{
 	 @Query(name="moto.selectByFilter")
 	    List<Moto> selectByFilter(
-	            @Param("id_moto") Integer idMoto,
+	            @Param("id") Integer idMoto,
 	            @Param("targa") String targa,
 	            @Param("marca") String marca,
 	            @Param("modello") String modello,

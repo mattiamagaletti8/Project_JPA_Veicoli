@@ -13,7 +13,7 @@ import com.betacom.jpa.models.Veicoli;
 public interface IBiciRepository extends JpaRepository<Bici, Integer> {
 	@Query(name="bici.selectByFilter")
     List<Bici> selectByFilter(
-            @Param("id_bici") Integer idBici,
+            @Param("id") Integer idBici,
             @Param("marca") String marca,
             @Param("modello") String modello,
             @Param("colore") Integer colore,
@@ -24,6 +24,6 @@ public interface IBiciRepository extends JpaRepository<Bici, Integer> {
     @Query(name="bici.getByMarcaLikeA")
     List<Bici> getByMarcaLikeA();
 
-    //prova git
+ 
     Optional<Bici> findByVeicolo(Veicoli v);
 }

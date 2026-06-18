@@ -24,9 +24,6 @@ public class TipoAlimentazioneController {
         return ResponseEntity.ok(tipoAlimS.list());
     }
 
-    @GetMapping("getById")
-    public ResponseEntity<Object> getById(@RequestParam(required = true) Integer id) throws Exception {
-        return ResponseEntity.ok(tipoAlimS.getById(id));
-    }
+    
 
 }

@@ -30,12 +30,6 @@ public class ColoreImpl implements IColoreServices {
                 .toList();
     }
 
-    @Override
-    public ColoreDTO getById(Integer id) throws Exception {
-        log.debug("getById colore {}", id);
-        Colore c = rep.findById(id)
-                .orElseThrow(() -> new AcademyException("colore.ntfnd"));
-        return ColoreMap.buildColoreDTO(c);
-    }
+    
 
 }

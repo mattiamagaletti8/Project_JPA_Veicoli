@@ -1,18 +1,11 @@
 package com.betacom.jpa.controllers;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.betacom.jpa.dto.input.AutoReq;
-import com.betacom.jpa.dto.output.ResponseDTO;
 import com.betacom.jpa.services.interfaces.IAutoServices;
 
 import lombok.RequiredArgsConstructor;
@@ -25,30 +18,6 @@ import lombok.extern.slf4j.Slf4j;
 public class AutoController {
 
     private final IAutoServices autoS;
-
-    @PostMapping("create")
-    public ResponseEntity<ResponseDTO> create(@RequestBody(required = true) AutoReq req) throws Exception {
-        autoS.create(req);
-        return ResponseEntity.ok(ResponseDTO.builder()
-                .msg("created...")
-                .build());
-    }
-
-    @PutMapping("update")
-    public ResponseEntity<ResponseDTO> update(@RequestBody(required = true) AutoReq req) throws Exception {
-        autoS.update(req);
-        return ResponseEntity.ok(ResponseDTO.builder()
-                .msg("updated...")
-                .build());
-    }
-
-    @DeleteMapping("delete/{id}")
-    public ResponseEntity<ResponseDTO> delete(@PathVariable(required = true) Integer id) throws Exception {
-        autoS.delete(id);
-        return ResponseEntity.ok(ResponseDTO.builder()
-                .msg("deleted...")
-                .build());
-    }
 
     @GetMapping("getById")
     public ResponseEntity<Object> getById(@RequestParam(required = true) Integer id) throws Exception {
@@ -88,5 +57,4 @@ public class AutoController {
     ) throws Exception {
         return ResponseEntity.ok(autoS.findByFilter(idAuto, targa, marca, modello, colore, categoria));
     }
-
 }

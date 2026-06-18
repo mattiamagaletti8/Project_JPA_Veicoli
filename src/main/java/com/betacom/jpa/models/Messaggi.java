@@ -15,5 +15,6 @@ public class Messaggi {
 	@EmbeddedId
 	private MessageID msgID;
 	
-	private String messagio;
+	private String messaggio;
 }
+

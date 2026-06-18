@@ -30,12 +30,6 @@ public class TipoAlimentazioneImpl implements ITipoAlimentazioneServices {
                 .toList();
     }
 
-    @Override
-    public tipoAlimentazioneDTO getById(Integer id) throws Exception {
-        log.debug("getById tipoAlimentazione {}", id);
-        tipoAlimentazione t = rep.findById(id)
-                .orElseThrow(() -> new AcademyException("alimentazione.ntfnd"));
-        return TipoAlimentazioneMap.buildTipoAlimentazioneDTO(t);
-    }
+    
 
 }

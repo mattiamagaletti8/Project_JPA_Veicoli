@@ -2,16 +2,9 @@ package com.betacom.jpa.services.interfaces;
 
 import java.util.List;
 
-import com.betacom.jpa.dto.input.BiciReq;
 import com.betacom.jpa.dto.output.BiciDTO;
 
 public interface IBiciServices {
-
-    void create(BiciReq req) throws Exception;
-
-    void update(BiciReq req) throws Exception;
-
-    void delete(Integer idBici) throws Exception;
 
     BiciDTO getById(Integer idBici) throws Exception;
 
@@ -25,5 +18,4 @@ public interface IBiciServices {
             Integer categoria,
             Boolean pieghevole
     ) throws Exception;
-
 }

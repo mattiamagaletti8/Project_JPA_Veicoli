@@ -13,9 +13,9 @@ import lombok.Setter;
 @AllArgsConstructor
 @Embeddable
 public class MessageID {
-	@Column (length=4)
+	@Column (length=100)
 	private String lang;
 	
-	@Column (length = 20)
+	@Column (length = 200)
 	private String code;
 }

@@ -31,7 +31,7 @@ public class MessaggioImpl implements IMessaggioServices{
 		if (m.isEmpty())
 			r = code;
 		else
-			r = m.get().getMessagio();
+			r = m.get().getMessaggio();
 		
 		
 		return r;

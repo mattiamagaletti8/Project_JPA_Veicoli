@@ -2,16 +2,9 @@ package com.betacom.jpa.services.interfaces;
 
 import java.util.List;
 
-import com.betacom.jpa.dto.input.AutoReq;
 import com.betacom.jpa.dto.output.AutoDTO;
 
 public interface IAutoServices {
-
-    void create(AutoReq req) throws Exception;
-
-    void update(AutoReq req) throws Exception;
-
-    void delete(Integer idAuto) throws Exception;
 
     AutoDTO getById(Integer idAuto) throws Exception;
 
@@ -36,5 +29,4 @@ public interface IAutoServices {
             Integer colore,
             Integer categoria
     ) throws Exception;
-
 }

@@ -8,5 +8,4 @@ public interface IColoreServices {
 
     List<ColoreDTO> list() throws Exception;
 
-    ColoreDTO getById(Integer id) throws Exception;
 }

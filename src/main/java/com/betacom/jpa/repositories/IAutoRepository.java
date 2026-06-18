@@ -14,7 +14,7 @@ public interface IAutoRepository extends JpaRepository<Auto, Integer>{
 	
 	 @Query(name ="auto.selectByFilter")
 	    List<Auto> selectByFilter(
-	            @Param("id_auto") Integer idAuto,
+	            @Param("id") Integer idAuto,
 	            @Param("targa") String targa,
 	            @Param("marca") String marca,
 	            @Param("modello") String modello,

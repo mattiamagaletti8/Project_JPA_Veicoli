@@ -24,9 +24,6 @@ public class ColoreController {
         return ResponseEntity.ok(coloreS.list());
     }
 
-    @GetMapping("getById")
-    public ResponseEntity<Object> getById(@RequestParam(required = true) Integer id) throws Exception {
-        return ResponseEntity.ok(coloreS.getById(id));
-    }
+   
 
 }
