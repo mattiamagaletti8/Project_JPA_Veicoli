@@ -30,7 +30,6 @@ public class AutoReq {
 
     @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.annoProduzione")
     @Min(value = 1886, groups = {ValidationGroups.Create.class, ValidationGroups.Update.class}, message = "veicolo.anno.invalid")
-    @Max(value = 1886, groups = {ValidationGroups.Create.class, ValidationGroups.Update.class}, message = "veicolo.anno.invalid")
     private Integer annoProduzione;
 
     @NotNull(groups = ValidationGroups.Create.class, message = "veicolo.no.colore")

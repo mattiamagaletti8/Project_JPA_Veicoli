@@ -318,7 +318,7 @@ public class VeicoliImpl implements IVeicoliServices {
             Integer categoria,
             Integer alimentazione) throws Exception {
 
-        log.debug("findByFilter");
+        log.debug("findByFilter {}", idVeicolo);
         return repV.selectByFilter(idVeicolo, tipoVeicolo, marca, modello, colore, categoria, alimentazione)
                 .stream()
                 .map(VeicoloMap::buildVeicoloDTO)

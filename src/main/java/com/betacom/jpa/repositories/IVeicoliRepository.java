@@ -12,7 +12,7 @@ public interface IVeicoliRepository extends JpaRepository<Veicoli, Integer> {
 
     @Query(name="veicoli.selectByFilter")
     List<Veicoli> selectByFilter(
-            @Param("id_veicoli") Integer idVeicoli,
+            @Param("id") Integer idVeicoli,
             @Param("tipoVeicolo") String tipoVeicolo,
             @Param("marca") String marca,
             @Param("modello") String modello,
