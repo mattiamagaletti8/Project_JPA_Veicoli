@@ -84,7 +84,7 @@ public class VeicoliImpl implements IVeicoliServices {
 
     @Transactional
     @Override
-    public void createMoto(MotoReq req) throws Exception {
+    public void createMoto(MotoReq req) throws Exception { 
     log.debug("createMoto {}", req);
 
     
@@ -165,11 +165,11 @@ public class VeicoliImpl implements IVeicoliServices {
                 .orElseThrow(() -> new AcademyException("auto.ntfnd"));
 
       
+        if (req.getTarga() != null) {
             if (repA.existsByTarga(req.getTarga()))
                 throw new AcademyException("auto.targa.exist");
             a.setTarga(req.getTarga().toUpperCase());
-        
-
+        }
         
 
         Optional.ofNullable(req.getCilindrata()).ifPresent(a::setCilindrata);
@@ -192,11 +192,12 @@ public class VeicoliImpl implements IVeicoliServices {
                 .orElseThrow(() -> new AcademyException("moto.ntfnd"));
 
        
+        if (req.getTarga() != null) {
             if (repM.getByTarga(req.getTarga()).isPresent())
                 throw new AcademyException("moto.targa.exist");
             m.setTarga(req.getTarga().toUpperCase());
-        
-
+        }
+            
         if (req.getCilindrata() != null && req.getCilindrata() < 1)
             throw new AcademyException("moto.cilindrata.invalid");
 
@@ -215,6 +216,8 @@ public class VeicoliImpl implements IVeicoliServices {
         if (req.getIdBici() == null)
             throw new AcademyException("bici.no.id");
 
+       
+        
         Bici b = repB.findById(req.getIdBici())
                 .orElseThrow(() -> new AcademyException("bici.ntfnd"));
 
@@ -238,9 +241,11 @@ public class VeicoliImpl implements IVeicoliServices {
         Optional.ofNullable(marca).ifPresent(v::setMarca);
 
         
+        if (annoProduzione != null) {
             if (annoProduzione > LocalDate.now().getYear())
                 throw new AcademyException("veicolo.anno.invalid");
             v.setAnnoProduzione(annoProduzione);
+        }
         
 
         if (idColore != null) {
